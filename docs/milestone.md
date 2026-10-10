@@ -34,4 +34,8 @@ Este producto mínimo será considerado viable si, partiendo de la tabla que con
 
 Este milestone usa como problema base la historia de usuario HU003, y parte de las versiones de los milestones M1 y M3. El producto es entregado como un servicio usable desplegado en la nube.
 
+<<<<<<< HEAD
 Este producto mínimo es considerado viable cuando el servicio a ofrecer (es decir, tal y como se especifica en los milestones 1 y 3, poder obtener el informe más prioritario en el momento y poder calcular el sueldo a percibir dada la tabla de minutas) está alojado en la nube, y el usuario final puede acceder a dicho servicio desde el ordenador de la oficina y el teléfono móvil obteniendo el mismo resultado desde ambos.
+=======
+Este producto mínimo es considerado viable cuando el servicio a ofrecer (es decir, tal y como se especifica en los milestones 1 y 3, poder obtener el informe más prioritario en el momento y poder calcular el sueldo a percibir dada la tabla de minutas) está alojado en la nube, y el usuario final puede acceder a dicho servicio desde el ordenador de la oficina y el teléfono móvil obteniendo el mismo resultado desde ambos.
+>>>>>>> cd03607 ([IV-26-27] - Objetivo 1 - Historias de Usuario y Milestones (#2))

@@ -4,26 +4,23 @@ Fichero que recoge las diferentes tareas que se pueden ejecutar en el proyecto. 
 
 ## install
 
-> Descarga las dependencias del proyecto declaradas en el fichero Cargo.toml, encontrado en la raíz del proyecto.
+> Descarga y compila las dependencias del proyecto declaradas en el fichero Cargo.toml, encontrado en la raíz del proyecto.
 
 ```bash
-if [[ "\$verbose" == "true" ]]; then
-    echo "Descargando y compilando dependencias del proyecto..."
-fi
-
 cargo build
-
-if [[ "\$verbose" == "true" ]]; then
-    echo "Dependencias descargadas y compiladas."
-fi
 ```
 
 ## test
 
 > Ejecuta los tests declarados en el proyecto.
 
+**OPTIONS**
+* verbose
+    * flags: -v --verbose
+    * desc: Salida más descriptiva; muestra la salida estándar de los tests.
+
 ```bash
-if [[ "\$verbose" == "true" ]]; then
+if [[ "$verbose" == "true" ]]; then
     echo "Ejecutando tests con salida verbose..."
     cargo test -- --nocapture
 else
@@ -36,8 +33,5 @@ fi
 > Comprueba la sintaxis de los ficheros fuente del proyecto.
 
 ```bash
-if [[ "\$verbose" == "true" ]]; then
-    echo "Compilando ficheros fuente..."
-fi
 cargo check
 ```

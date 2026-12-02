@@ -46,8 +46,7 @@ Los datos son censurados porque contienen información potencialmente sensible.
 
 Este proyecto usa como ``task runner`` ``Mask``. La justificación de la elección se puede observar [aquí](/docs/automatizacion.md).
 
-### Instalación
- de
+
 Existen dos formas principales de instalarlo; bien **compilándolo** o **descargando el binario**.
 
 Si se opta por compilarlo, se debe usar ``Cargo`` de la siguiente manera:
@@ -63,3 +62,20 @@ Con ``brew``:
 brew install mask
 ```
 También se puede encontrar el binario en los *releases* del [repositorio original](https://github.com/jacobdeichert/mask)
+
+Una vez instalado, se pueden ver las opciones que tiene disponible usando
+```bash
+mask --help
+```
+
+Luego, cada tarea tiene su descripción que incluye funcionalidad y flags, a la que se accede usando
+```bash
+mask <TAREA> --help
+```
+
+## Descarga y compilación de dependencias
+
+Una vez instalado ``Mask``, basta con hacer uso de la tarea definida en ``maskfile.md`` de la siguiente manera
+```bash
+mask install
+```

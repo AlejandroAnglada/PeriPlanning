@@ -42,3 +42,24 @@ Los datos son censurados porque contienen información potencialmente sensible.
 - Se pueden consultar las historias de usuario [aquí](/docs/historias_de_usuario.md).
 - Se pueden consultar los milestones [aquí](/docs/milestones.md).
 
+## Instalación de ``task runner``
+
+Este proyecto usa como ``task runner`` ``Mask``. La justificación de la elección se puede observar [aquí](/docs/automatizacion.md).
+
+### Instalación
+ de
+Existen dos formas principales de instalarlo; bien **compilándolo** o **descargando el binario**.
+
+Si se opta por compilarlo, se debe usar ``Cargo`` de la siguiente manera:
+
+```bash
+cargo install mask
+```
+
+Si se opta por usar el segundo método, hay diferentes formas. Se listan algunas:
+
+Con ``brew``:
+```bash
+brew install mask
+```
+También se puede encontrar el binario en los *releases* del [repositorio original](https://github.com/jacobdeichert/mask)

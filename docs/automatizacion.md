@@ -1,10 +1,20 @@
 # Elección de ``task runner``
 
-Se ha optado por usar ``mask`` por varios motivos.
-1. **Velocidad de instalación.** ``mask`` está implementado en Rust, por lo que hay dos vías de instalación. La primera es por Cargo, que es excesivamente lenta pues se debe compilar el ejecutable. La segunda es instalándolo diretamente desde un binario en ``releases``, lo que es extremadamente rápido (<= 2s instalación), porque no arrastra ni compila dependencias.
-2. **Coordinación entre documentación y tareas.** Si se actualiza, por ejemplo, un flag, modificando el fichero ``maskfile.md`` se logra actualizar tanto la documentación como la funcionalidad de la tarea pertinente.
-3. **Facilidad de documentación.** Se pueden añadir para cada tarea:
-    1. Descripción de funcionalidad de la tarea, que se puede mostrar con ``mask --help`` que muestra todas las tareas definidas en ``maskfile.md``.
-    2. Flags de ejecución.
-    3. Títulos y terminología Markdown que permiten lectura natural, lo que hace que sea mucho más fácil acoplarse al proyecto para los "newcomers".
-4. **Versatilidad en elección de lenguaje de scripting.** Permite usar una gran variedad de lenguajes de scripting para definir las tareas, como Python, Ruby, Bash, Lua, PHP, Node.js, PowerShell, y Swift.
+Se ha optado por usar ``mask`` debido a su velocidad de instalación\*, y a su facilidad para documentar al ser un fichero ``markdown`` compatible con documentación de flags, uso, etc.
+
+\*La velocidad de instalación viene dada en función de si se elige instalarlo compilándolo (es una opción viable, pues el proyecto usa ``Cargo`` y ``mask`` está hecho en ``Rust``), lo que es muy lento (véase tabla comparativa y capturas más adelante), o instalándolo a partir del binario de ``releases``.
+
+## Comparativa
+
+Se toma como referencia la alternativa más similar a ``mask``, es decir, ``just``. Además, se ejecutarán todas estas instalaciones en un contenedor ``Docker``, usando el ``release`` del ``Dockerfile`` oficial de [``Rust``](https://hub.docker.com/_/rust). Se considerará como tiempo de instalación la media de 3 ejecuciones más su desviación típica, usando ``hyperfine``.
+
+| Herramienta | Tipo de instalación | Tiempo de instalación |
+|     ---     |         ---         |          ---          |
+| ``mask``    | Compilado           |   13.502 +- 1.021 s   |
+| ``mask``    | Binario             |    1.154 +- 0.262 s   |
+| ``just``    | Compilado           |   87.442 +- 0.609 s   |
+| ``just``    | Binario             |    6.589 +- 4.582 s   |
+
+![Pruebas de benchmarking](/Media/Fotos/0_3_benchmarking.png)
+
+Se ve que incluso en la comparativa más eficiente (ambos binarios), ``mask`` es alrededor de 6 veces más rápido de instalar que ``just`` (su competencia más semejante).

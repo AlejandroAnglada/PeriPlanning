@@ -79,3 +79,15 @@ Una vez instalado ``Mask``, basta con hacer uso de la tarea definida en ``maskfi
 ```bash
 mask install
 ```
+
+Si se quisiera comprobar la sintaxis del código, se podría hacer de la siguiente manera
+```bash
+mask check
+```
+
+Para ejecutar los tests, se hace así
+```bash
+mask test
+```
+
+Además, esta última opción posee versión larga (verbose, con -v / --verbose).

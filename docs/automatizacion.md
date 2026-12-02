@@ -18,3 +18,9 @@ Se toma como referencia la alternativa más similar a ``mask``, es decir, ``just
 ![Pruebas de benchmarking](/Media/Fotos/3_1_benchmarking.png)
 
 Se ve que incluso en la comparativa más eficiente (ambos binarios), ``mask`` es alrededor de 6 veces más rápido de instalar que ``just`` (su competencia más semejante).
+
+# Elección y comprobación de gestor de ``build`` y de dependencias
+
+La opción estándar para ``Rust`` para el gestor de ``build`` coincide con la del gestor de dependencias, que es ``Cargo``, luego sólo resta comprobar que las tareas ``cargo check`` y ``cargo test`` funcionan.
+
+![Ejecución de cargo check y cargo test](/Media/Fotos/3_2_cargo.png)

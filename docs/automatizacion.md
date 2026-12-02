@@ -15,6 +15,6 @@ Se toma como referencia la alternativa más similar a ``mask``, es decir, ``just
 | ``just``    | Compilado           |   87.442 +- 0.609 s   |
 | ``just``    | Binario             |    6.589 +- 4.582 s   |
 
-![Pruebas de benchmarking](/Media/Fotos/0_3_benchmarking.png)
+![Pruebas de benchmarking](Media/Fotos/0_3_benchmarking.png)
 
 Se ve que incluso en la comparativa más eficiente (ambos binarios), ``mask`` es alrededor de 6 veces más rápido de instalar que ``just`` (su competencia más semejante).

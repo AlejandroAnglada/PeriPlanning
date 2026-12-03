@@ -14,6 +14,8 @@ Este milestone aborda el problema definido en la historia de usuario 1, construy
 
 El producto de este milestone tiene implementada la lógica mínima que permite clasificar informes tal y como se pide en la primera historia de usuario, devolviendo dicha clasificación.
 
+Además, dentro de la lógica de negocio se debe garantizar la automatización de tareas, la implementación de un gestor de build, un fichero de definición de dependencias, un gestor de dependencias y un task runner para garantizar el correcto desarrollo de la implementación de la lógica de negocio.
+
 Se considera que el producto mínimo es viable cuando dicho producto produce la clasificación esperada según las especificaciones del problema de HU001 a partir del modelo definido en M0, y los tests redactados en base a los requisitos de HU001, que comprueban la relación entre los datos de entrada y los resultados, incluidos casos límites, son aprobados.
 
 ### [M2] Modelado del problema de las minutas (interna)
@@ -32,4 +34,8 @@ Este producto mínimo será considerado viable si, partiendo de la tabla que con
 
 Este milestone usa como problema base la historia de usuario HU003, y parte de las versiones de los milestones M1 y M3. El producto es entregado como un servicio usable desplegado en la nube.
 
+<<<<<<< HEAD
 Este producto mínimo es considerado viable cuando el servicio a ofrecer (es decir, tal y como se especifica en los milestones 1 y 3, poder obtener el informe más prioritario en el momento y poder calcular el sueldo a percibir dada la tabla de minutas) está alojado en la nube, y el usuario final puede acceder a dicho servicio desde el ordenador de la oficina y el teléfono móvil obteniendo el mismo resultado desde ambos.
+=======
+Este producto mínimo es considerado viable cuando el servicio a ofrecer (es decir, tal y como se especifica en los milestones 1 y 3, poder obtener el informe más prioritario en el momento y poder calcular el sueldo a percibir dada la tabla de minutas) está alojado en la nube, y el usuario final puede acceder a dicho servicio desde el ordenador de la oficina y el teléfono móvil obteniendo el mismo resultado desde ambos.
+>>>>>>> cd03607 ([IV-26-27] - Objetivo 1 - Historias de Usuario y Milestones (#2))

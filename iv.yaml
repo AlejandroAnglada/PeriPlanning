@@ -1,2 +1,7 @@
 lenguaje: rust
+
 entidad: src/periplanning/registro_informes.rs
+
+automatizar:
+  fichero: maskfile.md
+  orden: mask

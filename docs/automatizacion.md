@@ -1,10 +1,11 @@
 # Elección de gestor de ``build`` y de dependencias.
 
-El estándar en ``Rust`` es ``Cargo`` para ambas. Buscando alternativas, se han encontrado las siguientes:
-1. Bazel. Está recomendado para entornos de un sólo repositorio muy grande. Ofrece las mismas funcionalidades que ``Cargo``, con la desventaja de tener que hacer un fichero de configuración.
-2. Meson. Muy poco recomendada, pues aunque permite integración de C y C++ en el código, no pueden hacer uso de ``crates`` por sí mismos, y no funcionan como gestor de dependencias.
+El estándar en ``Rust`` es ``Cargo``, tanto para compilar código como para gestionar librerías de dependencias. Sin embargo se pueden evaluar algunas alternativas:
 
-De entre todas estas opciones, ninguna sustituye a ``Cargo`` porque al ser el estándar en ``Rust``, ofrece mantenimiento activo constante, fricción 0 con librerías de Rust, y lo más importante: **se garantiza compatibilidad inmediata con todas las herramientas que se quieran usar**.
+1. **Bazel**. Está recomendado en repositorios únicos grandes y con varios lenguajes de programación. No se trata de una alternativa directa a Cargo para los flujos de Rust, sino que se requieren mantener definiciones de targets y se apoya en ficheros ``Cargo.toml`` para incluir dependencias externas.
+2. **Meson**. Resulta útil cuando el proyecto incluye una mezcla entre código C, C++ y Rust. Aunque posee soporte para Rust, no logra gestionar los crates de la misma forma que Cargo, y requiere de pasos extra para lograr gestionar las dependencias de Rust.
+
+En conclusión, Cargo es la mejor elección de gestor de dependencias para la mayoría de proyectos de cara al flujo CI/CD, y sólo se justifica la elección de otros gestores bajo condiciones específicas. Por ende, se elige Cargo como gestor de ``build`` y de dependencias.
 
 # Elección de ``task runner``
 

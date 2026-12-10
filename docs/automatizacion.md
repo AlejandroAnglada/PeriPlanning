@@ -1,26 +1,18 @@
+# Elección de gestor de ``build`` y de dependencias.
+
+El estándar en ``Rust`` es ``Cargo`` para ambas. Buscando alternativas, se han encontrado las siguientes:
+1. Bazel. Está recomendado para entornos de un sólo repositorio muy grande. Ofrece las mismas funcionalidades que ``Cargo``, con la desventaja de tener que hacer un fichero de configuración.
+2. Meson. Muy poco recomendada, pues aunque permite integración de C y C++ en el código, no pueden hacer uso de ``crates`` por sí mismos, y no funcionan como gestor de dependencias.
+
+De entre todas estas opciones, ninguna sustituye a ``Cargo`` porque al ser el estándar en ``Rust``, ofrece mantenimiento activo constante, fricción 0 con librerías de Rust, y lo más importante: **se garantiza compatibilidad inmediata con todas las herramientas que se quieran usar**.
+
 # Elección de ``task runner``
 
-Se ha optado por usar ``mask`` debido a su velocidad de instalación\*, y a su facilidad para documentar al ser un fichero ``markdown`` compatible con documentación de flags, uso, etc.
-
-\*La velocidad de instalación viene dada en función de si se elige instalarlo compilándolo (es una opción viable, pues el proyecto usa ``Cargo`` y ``mask`` está hecho en ``Rust``), lo que es muy lento (véase tabla comparativa y capturas más adelante), o instalándolo a partir del binario de ``releases``.
+Los criterios principales de elección de ``task runner`` son:
+1. Un tiempo de instalación veloz.
+2. Un tiempo de ``check`` y ``test`` aceptables.
+3. Que sea una herramienta que esté aún en mantenimiento.
 
 ## Comparativa
 
-Se toma como referencia la alternativa más similar a ``mask``, es decir, ``just``. Además, se ejecutarán todas estas instalaciones en un contenedor ``Docker``, usando el ``release`` del ``Dockerfile`` oficial de [``Rust``](https://hub.docker.com/_/rust). Se considerará como tiempo de instalación la media de 3 ejecuciones más su desviación típica, usando ``hyperfine``.
 
-| Herramienta | Tipo de instalación | Tiempo de instalación |
-|     ---     |         ---         |          ---          |
-| ``mask``    | Compilado           |   13.502 +- 1.021 s   |
-| ``mask``    | Binario             |    1.154 +- 0.262 s   |
-| ``just``    | Compilado           |   87.442 +- 0.609 s   |
-| ``just``    | Binario             |    6.589 +- 4.582 s   |
-
-![Pruebas de benchmarking](/Media/Fotos/3_1_benchmarking.png)
-
-Se ve que incluso en la comparativa más eficiente (ambos binarios), ``mask`` es alrededor de 6 veces más rápido de instalar que ``just`` (su competencia más semejante).
-
-# Elección y comprobación de gestor de ``build`` y de dependencias
-
-La opción estándar para ``Rust`` para el gestor de ``build`` coincide con la del gestor de dependencias, que es ``Cargo``, luego sólo resta comprobar que las tareas ``cargo check`` y ``cargo test`` funcionan.
-
-![Ejecución de cargo check y cargo test](/Media/Fotos/3_2_cargo.png)

@@ -42,3 +42,52 @@ Los datos son censurados porque contienen información potencialmente sensible.
 - Se pueden consultar las historias de usuario [aquí](/docs/historias_de_usuario.md).
 - Se pueden consultar los milestones [aquí](/docs/milestones.md).
 
+## Instalación de ``task runner``
+
+Este proyecto usa como ``task runner`` ``Mask``. La justificación de la elección se puede observar [aquí](/docs/automatizacion.md).
+
+
+Existen dos formas principales de instalarlo; bien **compilándolo** o **descargando el binario**.
+
+Si se opta por compilarlo, se debe usar ``Cargo`` de la siguiente manera:
+
+```bash
+cargo install mask
+```
+
+Si se opta por usar el segundo método, hay diferentes formas. Se listan algunas:
+
+Con ``brew``:
+```bash
+brew install mask
+```
+También se puede encontrar el binario en los *releases* del [repositorio original](https://github.com/jacobdeichert/mask)
+
+Una vez instalado, se pueden ver las opciones que tiene disponible usando
+```bash
+mask --help
+```
+
+Luego, cada tarea tiene su descripción que incluye funcionalidad y flags, a la que se accede usando
+```bash
+mask <TAREA> --help
+```
+
+## Descarga y compilación de dependencias
+
+Una vez instalado ``Mask``, basta con hacer uso de la tarea definida en ``maskfile.md`` de la siguiente manera
+```bash
+mask install
+```
+
+Si se quisiera comprobar la sintaxis del código, se podría hacer de la siguiente manera
+```bash
+mask check
+```
+
+Para ejecutar los tests, se hace así
+```bash
+mask test
+```
+
+Además, esta última opción posee versión larga (verbose, con -v / --verbose).

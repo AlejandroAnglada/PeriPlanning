@@ -6,7 +6,7 @@ El estándar en ``Rust`` es ``Cargo``, tanto para compilar código como para ges
 
 Los criterios principales de elección de ``task runner`` son:
 1. Un tiempo de instalación veloz.
-2. Un tiempo de ``check`` y ``test`` aceptables.
+2. Un tiempo de ``check`` aceptable.
 3. Que sea una herramienta que esté aún en mantenimiento.
 
 ## Comparativa
@@ -27,16 +27,15 @@ Estos tiempos se han obtenido ejecutando instalaciones limpias en un contenedor 
 
 En la misma máquina se comprueba el tiempo de ``check`` y ``test``:
 
-| Herramienta    | Tiempo de ``check`` | Tiempo de ``test``   |
-|      ---       |         ---         |           ---        |
-| ``mask``       | 57.9 ms ±   3.2 ms  | 108.1 ms ±   0.9 ms  |
-| ``just``       | 57.7 ms ±   1.1 ms  | 112.1 ms ±   1.4 ms  |
-| ``task``       | 120.6 ms ±   3.1 ms | 133.0 ms ±  27.2 ms  |
-| ``cargo make`` | 280.2 ms ±  76.8 ms | 174.5 ms ±   1.9 ms  |
-| ``make``       | 41.9 ms ± 3.5 ms    | 49.7 ms ± 3.2 ms     |
+| Herramienta    | Tiempo de ``check`` |
+|      ---       |         ---         |
+| ``mask``       | 57.9 ms ±   3.2 ms  |
+| ``just``       | 57.7 ms ±   1.1 ms  |
+| ``task``       | 120.6 ms ±   3.1 ms |
+| ``cargo make`` | 280.2 ms ±  76.8 ms |
+| ``make``       | 41.9 ms ± 3.5 ms    |
 
 ![Tiempos de ejecución de check](/Media/Fotos/3_3_check.png)
-![Tiempos de ejecución de test](/Media/Fotos/3_4_test.png)
 
 Basándonos en estas métricas, se obtiene que la herramienta con mayor velocidad de instalación ha sido ``mask``, lo que se alinea con los requerimientos de CI de la asignatura.
 

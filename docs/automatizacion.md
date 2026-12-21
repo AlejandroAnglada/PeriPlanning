@@ -1,40 +1,25 @@
 # Elección de gestor de ``build`` y de dependencias.
 
-El estándar en ``Rust`` es ``Cargo`` para ambas. Buscando alternativas, se han encontrado las siguientes:
-1. Bazel. Está recomendado para entornos de un sólo repositorio muy grande. Ofrece las mismas funcionalidades que ``Cargo``, con la desventaja de tener que hacer un fichero de configuración.
-2. Meson. Muy poco recomendada, pues aunque permite integración de C y C++ en el código, no pueden hacer uso de ``crates`` por sí mismos, y no funcionan como gestor de dependencias.
-
-De entre todas estas opciones, ninguna sustituye a ``Cargo`` porque al ser el estándar en ``Rust``, ofrece mantenimiento activo constante, fricción 0 con librerías de Rust, y lo más importante: **se garantiza compatibilidad inmediata con todas las herramientas que se quieran usar**.
+El estándar en ``Rust`` es ``Cargo``, tanto para compilar código como para gestionar librerías de dependencias. Aunque hay alternativas de gestores de ``build``, ``Cargo`` es el único gestor de dependencias y como ya se ha comentado funciona también como gestor de ``build``, luego es el elegido para ambas responsabilidades.
 
 # Elección de ``task runner``
 
 Los criterios principales de elección de ``task runner`` son:
-1. Un tamaño de fichero binario menor.
-2. Un tiempo de instalación veloz.
-3. Un tiempo de ``check`` y ``test`` aceptables.
-4. Que sea una herramienta que esté aún en mantenimiento.
+1. Un tiempo de instalación veloz.
+2. Un tiempo de ``check`` y ``test`` aceptables.
+3. Que sea una herramienta que esté aún en mantenimiento.
 
 ## Comparativa
 
-Se tomarán cuatro herramientas para hacer la comparativa: ``mask``, ``just``, ``task`` y ``cargo make``.
+Se tomarán cinco herramientas para hacer la comparativa: ``mask``, ``just``, ``task`` y ``cargo make``.
 
-| Herramienta    | Tamaño del binario|
-| ---            | ---               |
-| ``mask``       | 1.7M              |
-| ``just``       | 6.2M              |
-| ``task``       | 55M               |
-| ``cargo make`` | 12M               |
-
-![Tamaños del binario](/Media/Fotos/3_5_tamano.png)
-
-Se ve que el binario más liviano es el de ``mask``.
-
-| Herramienta             | Tiempo de instalación |
-|      ---                |          ---          |
-| ``mask``                | 1.141 s ±  0.366 s    |
-| ``just``                | 1.321 s ±  0.654 s    |
-| ``task``                | 2.439 s ±  1.268 s    |
-| ``cargo make``          | 2.463 s ±  1.437 s    |
+| Herramienta             | Tiempo de instalación             |
+|      ---                |          ---                      |
+| ``mask``                | 1.141 s ±  0.366 s                |
+| ``just``                | 1.321 s ±  0.654 s                |
+| ``task``                | 2.439 s ±  1.268 s                |
+| ``cargo make``          | 2.463 s ±  1.437 s                |
+| ``make``                | 0 s (viene por defecto instalado) |
 
 Estos tiempos se han obtenido ejecutando instalaciones limpias en un contenedor ``Docker`` con ``hyperfine``.
 
@@ -48,11 +33,12 @@ En la misma máquina se comprueba el tiempo de ``check`` y ``test``:
 | ``just``       | 57.7 ms ±   1.1 ms  | 112.1 ms ±   1.4 ms  |
 | ``task``       | 120.6 ms ±   3.1 ms | 133.0 ms ±  27.2 ms  |
 | ``cargo make`` | 280.2 ms ±  76.8 ms | 174.5 ms ±   1.9 ms  |
+| ``make``       | 41.9 ms ± 3.5 ms    | 49.7 ms ± 3.2 ms     |
 
 ![Tiempos de ejecución de check](/Media/Fotos/3_3_check.png)
 ![Tiempos de ejecución de test](/Media/Fotos/3_4_test.png)
 
-Basándonos en estas métricas, se obtiene que la herramienta con mayor velocidad de instalación y menor tamaño de binario (que concluye en menor tiempo de bajada) ha sido ``mask``, lo que se alinea con los requerimientos de CI de la asignatura.
+Basándonos en estas métricas, se obtiene que la herramienta con mayor velocidad de instalación ha sido ``mask``, lo que se alinea con los requerimientos de CI de la asignatura.
 
 Con respecto a los tiempos de ejecución de ``check`` y ``test``, ``mask`` no es la herramienta más veloz (siendo la tercera en ``check`` y la segunda en ``test``, ambas por detrás de ``make`` añadido como marco de referencia al venir instalado en la imagen), pero el grosor del tiempo en las pruebas es de la instalación, que requiere de segundos en todos los casos, mientras que los ``check`` y ``test`` son milisegundos con todas las herramientas.
 

@@ -21,11 +21,10 @@ Se tomarán cinco herramientas para hacer la comparativa: ``mask``, ``just``, ``
 | ``cargo make``          | 2.463 s ±  1.437 s                |
 | ``make``                | 0 s (viene por defecto instalado) |
 
-Estos tiempos se han obtenido ejecutando instalaciones limpias en un contenedor ``Docker`` con ``hyperfine``.
-
+Estos tiempos se han obtenido ejecutando instalaciones limpias en un contenedor ``Docker`` con ``hyperfine``, para garantizar que las pruebas se hacen en un entorno justo
 ![Tiempos de instalación](/Media/Fotos/3_1_benchmarking.png)
 
-En la misma máquina se comprueba el tiempo de ``check`` y ``test``:
+En la misma máquina se comprueba el tiempo de ``check`` y ``test``, para garantizar la repetibilidad de las mediciones tomadas, y simular un entorno CI parecido al de las actions de GitHub, donde estas tareas se ejecutarán posteriormente.
 
 | Herramienta    | Tiempo de ``check`` |
 |      ---       |         ---         |

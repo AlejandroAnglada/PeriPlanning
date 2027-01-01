@@ -1,0 +1,9 @@
+[package]
+name = "periplanning"
+version = "0.3.0"
+edition = "2021" # tengo entendido que es la versión más normal, borrar comentario tras confirmarlo
+license = "GPL-3.0-only"
+authors = ["Alejandro Anglada", "Ángela Moya"]
+
+[dependencies]
+# Vacío por ahora

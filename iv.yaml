@@ -5,3 +5,5 @@ entidad: src/periplanning/registro_informes.rs
 automatizar:
   fichero: maskfile.md
   orden: mask
+
+test:  tests/prueba_registro_informes.rs
